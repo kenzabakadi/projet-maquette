@@ -27,19 +27,14 @@ add_executable(maquette src/main.cpp)
 target_link_libraries(maquette PRIVATE maquette_lib)
 target_compile_definitions(maquette PRIVATE ${DEFINITION_PROJET})
 
-# Tests unitaires
+# Tests unitaires (Doctest) : un seul exécutable "tests",
+# un fichier xxx_test.cpp par classe, trouvé automatiquement.
 enable_testing()
 
-set(TESTS test_heures test_ue test_maquette test_fichier)
-foreach(nom_test ${TESTS})
-    add_executable(${nom_test} tests/${nom_test}.cpp)
-    target_link_libraries(${nom_test} PRIVATE maquette_lib)
-    target_include_directories(${nom_test} PRIVATE ${CMAKE_SOURCE_DIR}/tests)
-    target_compile_definitions(${nom_test} PRIVATE ${DEFINITION_PROJET})
-    add_test(NAME ${nom_test} COMMAND ${nom_test})
-endforeach()
+file(GLOB TEST_SOURCES CONFIGURE_DEPENDS ${CMAKE_SOURCE_DIR}/tests/*_test.cpp)
 
-# Cible "run_tests" : compile puis exécute tous les tests
-add_custom_target(run_tests
-        COMMAND ${CMAKE_CTEST_COMMAND} --output-on-failure
-        DEPENDS ${TESTS})
+add_executable(tests ${CMAKE_SOURCE_DIR}/tests/test_main.cpp ${TEST_SOURCES})
+target_link_libraries(tests PRIVATE maquette_lib)
+target_include_directories(tests PRIVATE ${CMAKE_SOURCE_DIR}/tests)
+target_compile_definitions(tests PRIVATE ${DEFINITION_PROJET})
+add_test(NAME tests COMMAND tests)
