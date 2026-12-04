@@ -3,3 +3,18 @@
 //
 
 #include "ecue.h"
+
+ecue::ecue(const std::string& intitule, double coefficient) :
+    d_intitule{intitule}, d_coefficient{coefficient}
+{
+}
+
+std::string ecue::intitule() const
+{
+    return d_intitule;
+}
+
+double ecue::coefficient() const
+{
+    return d_coefficient;
+}
