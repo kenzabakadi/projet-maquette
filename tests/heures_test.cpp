@@ -18,3 +18,14 @@ TEST_CASE("[heures] Des heures créées avec des valeurs renvoient ces valeurs e
     REQUIRE_EQ(h.td(), 20);
     REQUIRE_EQ(h.tp(), 8);
 }
+
+TEST_CASE("[heures] La somme de deux heures additionne chaque type d'heures séparément")
+{
+    heures h1{1, 10, 20, 8};
+    heures h2{2, 5, 3, 4};
+    heures somme = h1 + h2;
+    REQUIRE_EQ(somme.ci(), 3);
+    REQUIRE_EQ(somme.cm(), 15);
+    REQUIRE_EQ(somme.td(), 23);
+    REQUIRE_EQ(somme.tp(), 12);
+}

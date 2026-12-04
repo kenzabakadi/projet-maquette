@@ -17,6 +17,8 @@ public:
     int td() const;
     int tp() const;
 
+    heures operator+(const heures& h) const;
+
 private:
     int d_ci;
     int d_cm;

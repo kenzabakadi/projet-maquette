@@ -32,3 +32,8 @@ int heures::tp() const
 {
     return d_tp;
 }
+
+heures heures::operator+(const heures& h) const
+{
+    return heures{d_ci + h.d_ci, d_cm + h.d_cm, d_td + h.d_td, d_tp + h.d_tp};
+}
