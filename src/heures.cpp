@@ -4,22 +4,31 @@
 
 #include "heures.h"
 
+heures::heures() : d_ci{0}, d_cm{0}, d_td{0}, d_tp{0}
+{
+}
+
+heures::heures(int ci, int cm, int td, int tp) :
+    d_ci{ci}, d_cm{cm}, d_td{td}, d_tp{tp}
+{
+}
+
 int heures::ci() const
 {
-    return 0;
+    return d_ci;
 }
 
 int heures::cm() const
 {
-    return 0;
+    return d_cm;
 }
 
 int heures::td() const
 {
-    return 0;
+    return d_td;
 }
 
 int heures::tp() const
 {
-    return 0;
+    return d_tp;
 }
