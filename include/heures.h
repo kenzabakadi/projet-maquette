@@ -8,6 +8,11 @@
 
 class heures
 {
+public:
+    int ci() const;
+    int cm() const;
+    int td() const;
+    int tp() const;
 };
 
 
