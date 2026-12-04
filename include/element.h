@@ -16,6 +16,7 @@ public:
     virtual ~element();
 
     std::string intitule() const;
+    double coefficient() const;
 
     virtual heures volume_horaire() const = 0;
 

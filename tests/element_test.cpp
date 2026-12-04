@@ -23,3 +23,9 @@ TEST_CASE("[element] Un élément a l'intitulé donné à sa création")
     element_manchon e{"Ecue Java", 2.5};
     REQUIRE_EQ(e.intitule(), "Ecue Java");
 }
+
+TEST_CASE("[element] Un élément a le coefficient donné à sa création")
+{
+    element_manchon e{"UE Communication", 2.8};
+    REQUIRE_EQ(e.coefficient(), 2.8);
+}

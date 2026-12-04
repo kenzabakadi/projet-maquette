@@ -17,3 +17,8 @@ std::string element::intitule() const
 {
     return d_intitule;
 }
+
+double element::coefficient() const
+{
+    return d_coefficient;
+}
