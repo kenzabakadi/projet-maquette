@@ -5,9 +5,23 @@
 #ifndef PROJET_MAQUETTE_ELEMENT_H
 #define PROJET_MAQUETTE_ELEMENT_H
 
+#include "heures.h"
+#include <string>
+
 
 class element
 {
+public:
+    element(const std::string& intitule, double coefficient);
+    virtual ~element();
+
+    std::string intitule() const;
+
+    virtual heures volume_horaire() const = 0;
+
+private:
+    std::string d_intitule;
+    double d_coefficient;
 };
 
 
