@@ -18,6 +18,7 @@ public:
     int tp() const;
 
     heures operator+(const heures& h) const;
+    heures maximum(const heures& h) const;
 
 private:
     int d_ci;

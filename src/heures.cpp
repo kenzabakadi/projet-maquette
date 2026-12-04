@@ -3,6 +3,7 @@
 //
 
 #include "heures.h"
+#include <algorithm>
 
 heures::heures() : d_ci{0}, d_cm{0}, d_td{0}, d_tp{0}
 {
@@ -36,4 +37,10 @@ int heures::tp() const
 heures heures::operator+(const heures& h) const
 {
     return heures{d_ci + h.d_ci, d_cm + h.d_cm, d_td + h.d_td, d_tp + h.d_tp};
+}
+
+heures heures::maximum(const heures& h) const
+{
+    return heures{std::max(d_ci, h.d_ci), std::max(d_cm, h.d_cm),
+                  std::max(d_td, h.d_td), std::max(d_tp, h.d_tp)};
 }

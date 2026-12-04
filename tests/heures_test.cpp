@@ -29,3 +29,14 @@ TEST_CASE("[heures] La somme de deux heures additionne chaque type d'heures sép
     REQUIRE_EQ(somme.td(), 23);
     REQUIRE_EQ(somme.tp(), 12);
 }
+
+TEST_CASE("[heures] Le maximum de deux heures prend le maximum de chaque type d'heures séparément")
+{
+    heures h1{1, 10, 20, 8};
+    heures h2{2, 5, 30, 4};
+    heures maximum = h1.maximum(h2);
+    REQUIRE_EQ(maximum.ci(), 2);
+    REQUIRE_EQ(maximum.cm(), 10);
+    REQUIRE_EQ(maximum.td(), 30);
+    REQUIRE_EQ(maximum.tp(), 8);
+}
