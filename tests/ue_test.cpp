@@ -23,3 +23,9 @@ TEST_CASE("[ue] Une UE a le code donné à sa création")
     ue_manchon u{"INF6A", "UE Graphes", 5, 4};
     REQUIRE_EQ(u.code(), "INF6A");
 }
+
+TEST_CASE("[ue] Une UE a le nombre de crédits ECTS donné à sa création")
+{
+    ue_manchon u{"INF6B", "UE Développement internet", 8, 10};
+    REQUIRE_EQ(u.ects(), 8);
+}

@@ -15,6 +15,7 @@ public:
     ue(const std::string& code, const std::string& intitule, int ects, double coefficient);
 
     std::string code() const;
+    int ects() const;
 
 private:
     std::string d_code;

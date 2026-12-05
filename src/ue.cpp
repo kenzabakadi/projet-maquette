@@ -13,3 +13,8 @@ std::string ue::code() const
 {
     return d_code;
 }
+
+int ue::ects() const
+{
+    return d_ects;
+}
