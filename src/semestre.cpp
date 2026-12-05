@@ -11,3 +11,7 @@ d_intitule {intitule}
 std::string semestre::intitule () const {
     return d_intitule;
 }
+
+int semestre::nombre_ue () const {
+    return 0;
+}

@@ -9,11 +9,12 @@
 
 class semestre
 {
-    public :
+public :
     semestre (const std::string& intitule);
     std::string intitule () const;
+    int nombre_ue () const;
 
-    private :
+private :
     std::string d_intitule;
 
 };
