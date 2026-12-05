@@ -13,5 +13,9 @@ std::string semestre::intitule () const {
 }
 
 int semestre::nombre_ue () const {
-    return 0;
+    return d_ues.size();
+}
+
+void semestre::ajoute_ue(std::unique_ptr <ue> u) {
+    d_ues.push_back(std::move(u));
 }

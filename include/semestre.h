@@ -6,6 +6,10 @@
 #define PROJET_MAQUETTE_SEMESTRE_H
 
 #include <string>
+#include <vector>
+#include <memory>
+#include "ue.h"
+
 
 class semestre
 {
@@ -13,9 +17,12 @@ public :
     semestre (const std::string& intitule);
     std::string intitule () const;
     int nombre_ue () const;
+    void ajoute_ue(std::unique_ptr <ue> u);
 
 private :
     std::string d_intitule;
+    std::vector<std::unique_ptr<ue>> d_ues;
+
 
 };
 
