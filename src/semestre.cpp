@@ -19,3 +19,12 @@ int semestre::nombre_ue () const {
 void semestre::ajoute_ue(std::unique_ptr <ue> u) {
     d_ues.push_back(std::move(u));
 }
+
+void semestre::enleve_ue(const std::string& intitule) {
+    for (int i = 0; i<d_ues.size(); ++i) {
+        if (d_ues[i]->intitule()==intitule) {
+            d_ues.erase(d_ues.begin()+i);
+            return;
+        }
+    }
+}

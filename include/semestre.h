@@ -18,6 +18,7 @@ public :
     std::string intitule () const;
     int nombre_ue () const;
     void ajoute_ue(std::unique_ptr <ue> u);
+    void enleve_ue(const std::string& intitule);
 
 private :
     std::string d_intitule;
