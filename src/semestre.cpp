@@ -3,3 +3,11 @@
 //
 
 #include "semestre.h"
+
+semestre::semestre (const std::string& intitule) :
+d_intitule {intitule}
+{}
+
+std::string semestre::intitule () const {
+    return d_intitule;
+}

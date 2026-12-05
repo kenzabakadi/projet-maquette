@@ -5,9 +5,17 @@
 #ifndef PROJET_MAQUETTE_SEMESTRE_H
 #define PROJET_MAQUETTE_SEMESTRE_H
 
+#include <string>
 
 class semestre
 {
+    public :
+    semestre (const std::string& intitule);
+    std::string intitule () const;
+
+    private :
+    std::string d_intitule;
+
 };
 
 
