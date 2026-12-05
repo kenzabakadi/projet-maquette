@@ -16,6 +16,10 @@ public:
     {
         return heures{};
     }
+
+    void afficher(afficheur&) const override
+    {
+    }
 };
 
 TEST_CASE("[ue] Une UE a le code donné à sa création")

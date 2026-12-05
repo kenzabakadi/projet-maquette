@@ -8,6 +8,8 @@
 #include "heures.h"
 #include <string>
 
+class afficheur;
+
 
 class element
 {
@@ -19,6 +21,7 @@ public:
     double coefficient() const;
 
     virtual heures volume_horaire() const = 0;
+    virtual void afficher(afficheur& a) const = 0;
 
 private:
     std::string d_intitule;

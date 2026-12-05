@@ -16,6 +16,10 @@ public:
     {
         return heures{};
     }
+
+    void afficher(afficheur&) const override
+    {
+    }
 };
 
 TEST_CASE("[element] Un élément a l'intitulé donné à sa création")
