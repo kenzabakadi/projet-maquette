@@ -9,7 +9,7 @@
 #include <vector>
 #include <memory>
 #include "ue.h"
-
+class afficheur;
 
 class semestre
 {
@@ -20,11 +20,10 @@ public :
     void ajoute_ue(std::unique_ptr <ue> u);
     void enleve_ue(const std::string& intitule);
     const ue& ue_numero(int position) const;
-
+    void afficher(afficheur& a) const;
 private :
     std::string d_intitule;
     std::vector<std::unique_ptr<ue>> d_ues;
-
 
 };
 

@@ -3,6 +3,7 @@
 //
 
 #include "semestre.h"
+#include "afficheur.h"
 
 semestre::semestre (const std::string& intitule) :
 d_intitule {intitule}
@@ -31,4 +32,12 @@ void semestre::enleve_ue(const std::string& intitule) {
 
 const ue& semestre::ue_numero(int position) const {
     return *d_ues[position];
+}
+
+void semestre::afficher(afficheur& a) const {
+    a.debut_semestre(*this);
+    for (const auto& u : d_ues) {
+        u->afficher(a);
+    }
+    a.fin_semestre(*this);
 }

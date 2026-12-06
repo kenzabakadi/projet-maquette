@@ -1,8 +1,11 @@
 #include "doctest.h"
 #include "semestre.h"
 #include "ue.h"
+#include "afficheur.h"
+
 
 #include <string>
+#include <vector>
 
 class ue_manchon_semestre : public ue
 {
@@ -20,6 +23,37 @@ public:
     void afficher(afficheur&) const override
     {
     }
+};
+
+class afficheur_factice : public afficheur {
+public:
+    void debut_semestre(const semestre&) override {
+        d_appels.push_back("debut_semestre");
+    }
+    void fin_semestre(const semestre&) override {
+        d_appels.push_back("fin_semestre");
+    }
+
+    void debut_maquette(const maquette&) override {}
+    void fin_maquette(const maquette&) override {}
+
+
+    void afficher_ue_simple(const ue_simple&) override {}
+
+    void debut_ue_composee(const ue_composee&) override {}
+    void fin_ue_composee(const ue_composee&) override {}
+
+    void debut_ue_choix(const ue_choix&) override {}
+    void fin_ue_choix(const ue_choix&) override {}
+
+    void afficher_ecue(const ecue&) override {}
+    std::vector<std::string> appels() const {
+        return d_appels;
+    }
+
+private :
+    std::vector<std::string> d_appels;
+
 };
 
 
@@ -65,4 +99,14 @@ TEST_CASE("La premiere UE ajoutée est à la position 0") {
     std::string intituleCalcule{s.ue_numero(0).intitule()};
     REQUIRE_EQ(intituleCalcule, intituleAttendu);
 }
+
+TEST_CASE("Afficher un semestre vide appelle debut_semestre puis fin_semestre") {
+    semestre s {"semestre 6"};
+    afficheur_factice a{};
+    s.afficher(a);
+    std::vector<std::string> appelsAttendus {"debut_semestre", "fin_semestre"};
+    REQUIRE(a.appels() == appelsAttendus);
+}
+
+
 
