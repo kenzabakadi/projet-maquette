@@ -28,3 +28,7 @@ void semestre::enleve_ue(const std::string& intitule) {
         }
     }
 }
+
+const ue& semestre::ue_numero(int position) const {
+    return *d_ues[position];
+}

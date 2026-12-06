@@ -56,5 +56,13 @@ TEST_CASE("Enlever une UE d'un semestre diminue le nombre d'UE de un") {
     int nombreUeCalcule{s.nombre_ue()};
     int nombreUeAttendu{nombreUeAvant-1};
     REQUIRE_EQ(nombreUeCalcule, nombreUeAttendu);
-
 }
+
+TEST_CASE("La premiere UE ajoutée est à la position 0") {
+    semestre s {"semestre 6"};
+    std::string intituleAttendu {"UE Stage"};
+    s.ajoute_ue(std::make_unique<ue_manchon_semestre>("",intituleAttendu, 7, 6));
+    std::string intituleCalcule{s.ue_numero(0).intitule()};
+    REQUIRE_EQ(intituleCalcule, intituleAttendu);
+}
+
