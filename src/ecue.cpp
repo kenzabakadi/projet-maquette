@@ -15,6 +15,7 @@ heures ecue::volume_horaire() const
     return d_heures;
 }
 
-void ecue::afficher(afficheur&) const
+void ecue::afficher(afficheur& a) const
 {
+    a.afficher_ecue(*this);
 }
