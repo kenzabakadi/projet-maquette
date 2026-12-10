@@ -3,18 +3,18 @@
 //
 
 #include "ecue.h"
+#include "afficheur.h"
 
-ecue::ecue(const std::string& intitule, double coefficient) :
-    d_intitule{intitule}, d_coefficient{coefficient}
+ecue::ecue(const std::string& intitule, double coefficient, const heures& h) :
+    element{intitule, coefficient}, d_heures{h}
 {
 }
 
-std::string ecue::intitule() const
+heures ecue::volume_horaire() const
 {
-    return d_intitule;
+    return d_heures;
 }
 
-double ecue::coefficient() const
+void ecue::afficher(afficheur&) const
 {
-    return d_coefficient;
 }
