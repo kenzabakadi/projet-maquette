@@ -20,6 +20,8 @@ public:
     ue_composee(const std::string& code, const std::string& intitule, int ects, double coefficient);
 
     int nombre_elements() const;
+    void ajoute_element(std::unique_ptr<element> e);
+    const element& element_numero(int position) const;
 
     heures volume_horaire() const override;
     void afficher(afficheur& a) const override;
