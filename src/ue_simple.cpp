@@ -16,6 +16,7 @@ heures ue_simple::volume_horaire() const
     return d_heures;
 }
 
-void ue_simple::afficher(afficheur&) const
+void ue_simple::afficher(afficheur& a) const
 {
+    a.afficher_ue_simple(*this);
 }
