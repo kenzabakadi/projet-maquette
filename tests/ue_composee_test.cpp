@@ -1,10 +1,38 @@
 #include "doctest.h"
 #include "ue_composee.h"
+#include "afficheur.h"
 #include <memory>
 #include <string>
+#include <vector>
 
 namespace
 {
+
+// Espion : note dans l'ordre les appels reçus pendant l'affichage.
+class afficheur_espion_composee : public afficheur
+{
+public:
+    std::vector<std::string> appels;
+
+    void debut_maquette(const maquette&) override {}
+    void fin_maquette(const maquette&) override {}
+    void debut_semestre(const semestre&) override {}
+    void fin_semestre(const semestre&) override {}
+    void afficher_ue_simple(const ue_simple&) override {}
+    void debut_ue_choix(const ue_choix&) override {}
+    void fin_ue_choix(const ue_choix&) override {}
+    void afficher_ecue(const ecue&) override {}
+
+    void debut_ue_composee(const ue_composee& u) override
+    {
+        appels.push_back("debut " + u.code());
+    }
+
+    void fin_ue_composee(const ue_composee& u) override
+    {
+        appels.push_back("fin " + u.code());
+    }
+};
 
 // Manchon de test : un élément quelconque (ECUE, UE à choix...) avec
 // l'implémentation la plus simple possible, pour ne pas dépendre des autres classes.
@@ -21,8 +49,13 @@ public:
         return d_heures;
     }
 
-    void afficher(afficheur&) const override
+    // Un élément affiché se note lui-même dans l'espion.
+    void afficher(afficheur& a) const override
     {
+        if (auto espion = dynamic_cast<afficheur_espion_composee*>(&a))
+        {
+            espion->appels.push_back(intitule());
+        }
     }
 
 private:
@@ -64,4 +97,17 @@ TEST_CASE("[ue_composee] Le volume horaire d'une UE composée est la somme de ce
     REQUIRE_EQ(h.cm(), 14);
     REQUIRE_EQ(h.td(), 32);
     REQUIRE_EQ(h.tp(), 6);
+}
+
+TEST_CASE("[ue_composee] Une UE composée s'affiche en encadrant l'affichage de ses éléments")
+{
+    ue_composee communication{"INF5C", "Communication", 3, 2};
+    communication.ajoute_element(std::make_unique<element_manchon_composee>("Anglais", heures{}));
+    communication.ajoute_element(std::make_unique<element_manchon_composee>("Choix allemand", heures{}));
+    afficheur_espion_composee a;
+
+    communication.afficher(a);
+
+    std::vector<std::string> attendu{"debut INF5C", "Anglais", "Choix allemand", "fin INF5C"};
+    REQUIRE_EQ(a.appels, attendu);
 }

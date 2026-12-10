@@ -35,6 +35,12 @@ heures ue_composee::volume_horaire() const
     return total;
 }
 
-void ue_composee::afficher(afficheur&) const
+void ue_composee::afficher(afficheur& a) const
 {
+    a.debut_ue_composee(*this);
+    for (const auto& e : d_elements)
+    {
+        e->afficher(a);
+    }
+    a.fin_ue_composee(*this);
 }
