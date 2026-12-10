@@ -27,7 +27,12 @@ const element& ue_composee::element_numero(int position) const
 
 heures ue_composee::volume_horaire() const
 {
-    return heures{};
+    heures total{};
+    for (const auto& e : d_elements)
+    {
+        total = total + e->volume_horaire();
+    }
+    return total;
 }
 
 void ue_composee::afficher(afficheur&) const
