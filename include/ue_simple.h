@@ -5,24 +5,25 @@
 #ifndef PROJET_MAQUETTE_UE_SIMPLE_H
 #define PROJET_MAQUETTE_UE_SIMPLE_H
 
+#include "ue.h"
+#include "heures.h"
 #include <string>
 
-class ue_simple
+class afficheur;
+
+
+class ue_simple : public ue
 {
 public:
     ue_simple(const std::string& code, const std::string& intitule,
-              int credits, double coefficient);
+              int ects, double coefficient, const heures& h);
 
-    std::string code() const;
-    std::string intitule() const;
-    int credits() const;
-    double coefficient() const;
+    heures volume_horaire() const override;
+    void afficher(afficheur& a) const override;
 
 private:
-    std::string d_code;
-    std::string d_intitule;
-    int d_credits;
-    double d_coefficient;
+    heures d_heures;
 };
+
 
 #endif //PROJET_MAQUETTE_UE_SIMPLE_H

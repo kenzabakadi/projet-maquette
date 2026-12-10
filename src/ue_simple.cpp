@@ -3,30 +3,19 @@
 //
 
 #include "ue_simple.h"
+#include "afficheur.h"
 
 ue_simple::ue_simple(const std::string& code, const std::string& intitule,
-                     int credits, double coefficient) :
-    d_code{code}, d_intitule{intitule},
-    d_credits{credits}, d_coefficient{coefficient}
+                     int ects, double coefficient, const heures& h) :
+    ue{code, intitule, ects, coefficient}, d_heures{h}
 {
 }
 
-std::string ue_simple::code() const
+heures ue_simple::volume_horaire() const
 {
-    return d_code;
+    return d_heures;
 }
 
-std::string ue_simple::intitule() const
+void ue_simple::afficher(afficheur&) const
 {
-    return d_intitule;
-}
-
-int ue_simple::credits() const
-{
-    return d_credits;
-}
-
-double ue_simple::coefficient() const
-{
-    return d_coefficient;
 }
