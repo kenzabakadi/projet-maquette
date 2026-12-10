@@ -3,3 +3,23 @@
 //
 
 #include "ue_composee.h"
+#include "afficheur.h"
+
+ue_composee::ue_composee(const std::string& code, const std::string& intitule, int ects, double coefficient) :
+    ue{code, intitule, ects, coefficient}
+{
+}
+
+int ue_composee::nombre_elements() const
+{
+    return static_cast<int>(d_elements.size());
+}
+
+heures ue_composee::volume_horaire() const
+{
+    return heures{};
+}
+
+void ue_composee::afficher(afficheur&) const
+{
+}
