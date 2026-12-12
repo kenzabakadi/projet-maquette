@@ -6,6 +6,17 @@
 #include "ecue.h"
 #include "heures.h"
 
+void lesHeuresSont(const heures& h, int ci, int cm, int td, int tp)
+{
+    REQUIRE_EQ(h.ci(), ci);
+    REQUIRE_EQ(h.cm(), cm);
+    REQUIRE_EQ(h.td(), td);
+    REQUIRE_EQ(h.tp(), tp);
+
+}
+
+
+
 TEST_CASE("[ue_choix] Une UE à choix garde l'intitulé donné à sa création")
 {
     std::string intituleAttendu{"Allemand au choix"};
@@ -39,4 +50,12 @@ TEST_CASE("[ue_choix] Ajouter un élément augmente le nombre d'élément de un"
     int nombreElementCalcule{u.nombre_elements()};
     int nombreElementAttendu{nombreElementAvant + 1};
     REQUIRE_EQ(nombreElementCalcule, nombreElementAttendu);
+}
+
+
+TEST_CASE("[ue_choix] Sans élément, les heures valent 0")
+{
+    ue_choix u {"", "Allemand au choix", 3, 2};
+    heures heuresCalculees{u.volume_horaire()};
+    lesHeuresSont(heuresCalculees, 0, 0, 0, 0);
 }
