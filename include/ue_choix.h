@@ -26,6 +26,7 @@ int ects, double coefficient);
     int nombre_elements() const;
     void ajoute_element(std::unique_ptr<element> e);
 
+
 private:
     std::vector<std::unique_ptr<element>> d_elements;
 };

@@ -59,3 +59,12 @@ TEST_CASE("[ue_choix] Sans élément, les heures valent 0")
     heures heuresCalculees{u.volume_horaire()};
     lesHeuresSont(heuresCalculees, 0, 0, 0, 0);
 }
+
+
+TEST_CASE("[ue_choix] Avec un seul élément, les heures de l'UE à choix sont celles de cet élément")
+{
+    ue_choix u {"", "Allemand au choix", 3, 2};
+    u.ajoute_element(std::make_unique<ecue>("Ecue Allemand", 1, heures{2, 4, 20, 6}));
+    heures heuresCalculees{u.volume_horaire()};
+    lesHeuresSont(heuresCalculees, 2, 4, 20, 6);
+}
