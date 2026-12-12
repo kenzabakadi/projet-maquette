@@ -54,6 +54,22 @@ private :
 
 };
 
+class ue_manchon_affichage : public ue {
+public:
+    ue_manchon_affichage(const std::string& intitule, std::vector<std::string>& journal) :
+        ue{"", intitule, 6, 2.0}, d_journal{journal}
+    {}
+    heures volume_horaire() const override {
+        return heures{};
+    }
+    void afficher (afficheur&) const override {
+        d_journal.push_back("ue");
+    }
+
+private :
+    std::vector<std::string>& d_journal;
+};
+
 
 
 TEST_CASE("[semestre] Un semestre créé avec un intitulé renvoie cet intitulé") {
@@ -117,4 +133,12 @@ TEST_CASE("[semestre] La première UE ajoutée est à la position 0") {
     REQUIRE_EQ(intituleCalcule, intituleAttendu);
 }
 
-
+TEST_CASE("[semestre] Afficher un semestre affiche ses UE entre debut et fin"){
+    std::vector<std::string> journal{};
+    semestre s{"semestre 6"};
+    s.ajoute_ue(std::make_unique<ue_manchon_affichage>("UE Stage", journal));
+    afficheur_factice a{journal};
+    s.afficher(a);
+    std::vector<std::string>appelsAttendus{"debut_semestre", "ue", "fin_semestre"};
+    REQUIRE(journal == appelsAttendus);
+}
