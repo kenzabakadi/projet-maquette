@@ -108,5 +108,14 @@ TEST_CASE("[semestre] Afficher un semestre vide appelle debut_semestre puis fin_
     REQUIRE(a.appels() == appelsAttendus);
 }
 
+TEST_CASE("[semestre] La première UE ajoutée est à la position 0") {
+    semestre s {"semestre 6"};
+    s.ajoute_ue(std::make_unique<ue_manchon_semestre>("","UE A", 6, 2));
+    s.ajoute_ue(std::make_unique<ue_manchon_semestre>("","UE B", 6, 2));
+    s.enleve_ue("UE A");
+    std::string intituleCalcule{s.ue_numero(0).intitule()};
+    std::string intituleAttendu {"UE B"};
+    REQUIRE_EQ(intituleCalcule, intituleAttendu);
+}
 
 
