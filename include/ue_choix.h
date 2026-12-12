@@ -23,6 +23,7 @@ public:
 int ects, double coefficient);
     heures volume_horaire() const override;
     void afficher(afficheur& a) const override;
+    int nombre_elements() const;
 };
 
 #endif //PROJET_MAQUETTE_UE_CHOIX_H

@@ -16,3 +16,8 @@ heures ue_choix::volume_horaire() const
 
 
 void ue_choix::afficher(afficheur&) const{}
+
+int ue_choix::nombre_elements() const
+{
+    return 0;
+}
