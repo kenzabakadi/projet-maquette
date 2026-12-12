@@ -19,5 +19,9 @@ void ue_choix::afficher(afficheur&) const{}
 
 int ue_choix::nombre_elements() const
 {
-    return 0;
+    return d_elements.size();
+}
+void ue_choix::ajoute_element(std::unique_ptr<element> e)
+{
+    d_elements.push_back(std::move(e));
 }

@@ -3,6 +3,8 @@
 #include <memory>
 #include <vector>
 #include <string>
+#include "ecue.h"
+#include "heures.h"
 
 TEST_CASE("[ue_choix] Une UE à choix garde l'intitulé donné à sa création")
 {
@@ -25,5 +27,16 @@ TEST_CASE("[ue_choix] Une UE à choix neuve ne contient aucun élément")
     ue_choix u {"", "Allemand au choix", 3, 2};
     int nombreElementCalcule{u.nombre_elements()};
     int nombreElementAttendu{0};
+    REQUIRE_EQ(nombreElementCalcule, nombreElementAttendu);
+}
+
+
+TEST_CASE("[ue_choix] Ajouter un élément augmente le nombre d'élément de un")
+{
+    ue_choix u {"", "Allemand au choix", 3, 2};
+    int nombreElementAvant{u.nombre_elements()};
+    u.ajoute_element(std::make_unique<ecue>("Ecue Allemand", 1, heures{0, 0, 20, 0}));
+    int nombreElementCalcule{u.nombre_elements()};
+    int nombreElementAttendu{nombreElementAvant + 1};
     REQUIRE_EQ(nombreElementCalcule, nombreElementAttendu);
 }

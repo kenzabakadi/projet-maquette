@@ -24,6 +24,10 @@ int ects, double coefficient);
     heures volume_horaire() const override;
     void afficher(afficheur& a) const override;
     int nombre_elements() const;
+    void ajoute_element(std::unique_ptr<element> e);
+
+private:
+    std::vector<std::unique_ptr<element>> d_elements;
 };
 
 #endif //PROJET_MAQUETTE_UE_CHOIX_H
