@@ -28,12 +28,12 @@ public:
 class afficheur_factice : public afficheur {
 public:
     void debut_semestre(const semestre&) override {
-        d_appels.push_back("debut_semestre");
+        d_journal.push_back("debut_semestre");
     }
     void fin_semestre(const semestre&) override {
-        d_appels.push_back("fin_semestre");
+        d_journal.push_back("fin_semestre");
     }
-
+    afficheur_factice(std::vector<std::string>& journal) : d_journal{journal} {}
     void debut_maquette(const maquette&) override {}
     void fin_maquette(const maquette&) override {}
 
@@ -47,12 +47,10 @@ public:
     void fin_ue_choix(const ue_choix&) override {}
 
     void afficher_ecue(const ecue&) override {}
-    std::vector<std::string> appels() const {
-        return d_appels;
-    }
+
 
 private :
-    std::vector<std::string> d_appels;
+    std::vector<std::string>& d_journal;
 
 };
 
@@ -102,10 +100,11 @@ TEST_CASE("[semestre] La première UE ajoutée est à la position 0") {
 
 TEST_CASE("[semestre] Afficher un semestre vide appelle debut_semestre puis fin_semestre") {
     semestre s {"semestre 6"};
-    afficheur_factice a{};
+    std::vector<std::string> journal{};
+    afficheur_factice a{journal};
     s.afficher(a);
     std::vector<std::string> appelsAttendus {"debut_semestre", "fin_semestre"};
-    REQUIRE(a.appels() == appelsAttendus);
+    REQUIRE(journal == appelsAttendus);
 }
 
 TEST_CASE("[semestre] La première UE ajoutée est à la position 0") {
