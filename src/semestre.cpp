@@ -22,7 +22,7 @@ void semestre::ajoute_ue(std::unique_ptr <ue> u) {
 }
 
 void semestre::enleve_ue(const std::string& intitule) {
-    for (int i = 0; i<d_ues.size(); ++i) {
+    for (std::size_t i = 0; i<d_ues.size(); ++i) {
         if (d_ues[i]->intitule()==intitule) {
             d_ues.erase(d_ues.begin()+i);
             return;

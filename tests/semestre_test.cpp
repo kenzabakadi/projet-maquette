@@ -58,14 +58,14 @@ private :
 
 
 
-TEST_CASE("Un semestre créé avec un intitulé renvoie cet intitulé") {
+TEST_CASE("[semestre] Un semestre créé avec un intitulé renvoie cet intitulé") {
     std::string intituleAttendu {"semestre 6"};
     semestre s {intituleAttendu};
     std::string intituleCalcule{s.intitule()};
     REQUIRE_EQ(intituleCalcule, intituleAttendu);
 }
 
-TEST_CASE("Un semestre neuf ne contient aucune UE") {
+TEST_CASE("[semestre] Un semestre neuf ne contient aucune UE") {
     std::string intituleAttendu {"semestre 6"};
     semestre s {intituleAttendu};
     int nombreUeCalcule{s.nombre_ue()};
@@ -73,7 +73,7 @@ TEST_CASE("Un semestre neuf ne contient aucune UE") {
     REQUIRE_EQ(nombreUeCalcule, nombreUeAttendu);
 }
 
-TEST_CASE("Ajouter une UE à un semestre augmente le nombre d'UE de un") {
+TEST_CASE("[semestre] Ajouter une UE à un semestre augmente le nombre d'UE de un") {
     semestre s {"semestre 6"};
     int nombreUeAvant {s.nombre_ue()};
     s.ajoute_ue(std::make_unique<ue_manchon_semestre>("", "UE STAGE", 7, 6));
@@ -82,7 +82,7 @@ TEST_CASE("Ajouter une UE à un semestre augmente le nombre d'UE de un") {
     REQUIRE_EQ(nombreUeCalcule, nombreUeAttendu);
 }
 
-TEST_CASE("Enlever une UE d'un semestre diminue le nombre d'UE de un") {
+TEST_CASE("[semestre] Enlever une UE d'un semestre diminue le nombre d'UE de un") {
      semestre s {"semestre 6"};
     s.ajoute_ue(std::make_unique<ue_manchon_semestre>("", "UE STAGE", 7, 6));
     int nombreUeAvant {s.nombre_ue()};
@@ -92,7 +92,7 @@ TEST_CASE("Enlever une UE d'un semestre diminue le nombre d'UE de un") {
     REQUIRE_EQ(nombreUeCalcule, nombreUeAttendu);
 }
 
-TEST_CASE("La premiere UE ajoutée est à la position 0") {
+TEST_CASE("[semestre] La première UE ajoutée est à la position 0") {
     semestre s {"semestre 6"};
     std::string intituleAttendu {"UE Stage"};
     s.ajoute_ue(std::make_unique<ue_manchon_semestre>("",intituleAttendu, 7, 6));
@@ -100,7 +100,7 @@ TEST_CASE("La premiere UE ajoutée est à la position 0") {
     REQUIRE_EQ(intituleCalcule, intituleAttendu);
 }
 
-TEST_CASE("Afficher un semestre vide appelle debut_semestre puis fin_semestre") {
+TEST_CASE("[semestre] Afficher un semestre vide appelle debut_semestre puis fin_semestre") {
     semestre s {"semestre 6"};
     afficheur_factice a{};
     s.afficher(a);
