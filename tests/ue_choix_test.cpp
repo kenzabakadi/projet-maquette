@@ -68,3 +68,12 @@ TEST_CASE("[ue_choix] Avec un seul élément, les heures de l'UE à choix sont c
     heures heuresCalculees{u.volume_horaire()};
     lesHeuresSont(heuresCalculees, 2, 4, 20, 6);
 }
+
+TEST_CASE("[ue_choix] Avec 2 éléments, les heures sont le maximum de chaque catégorie")
+{
+    ue_choix u {"", "Allemand au choix", 3, 2};
+    u.ajoute_element(std::make_unique<ecue>("Ecue Allemand", 1, heures{2, 4, 20, 6}));
+    u.ajoute_element(std::make_unique<ecue>("Ecue Allemand débutant", 1, heures{0, 25, 10, 5}));
+    heures heuresCalculees{u.volume_horaire()};
+    lesHeuresSont(heuresCalculees, 2, 25, 20, 6);
+}
