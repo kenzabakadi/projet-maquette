@@ -25,6 +25,7 @@ int ects, double coefficient);
     void afficher(afficheur& a) const override;
     int nombre_elements() const;
     void ajoute_element(std::unique_ptr<element> e);
+    const element& element_numero(int position) const;
 
 
 private:

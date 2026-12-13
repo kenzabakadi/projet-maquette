@@ -29,3 +29,8 @@ heures ue_choix::volume_horaire() const
 
     return resultat;
 }
+
+const element& ue_choix::element_numero(int position) const
+{
+    return *d_elements[position];
+}

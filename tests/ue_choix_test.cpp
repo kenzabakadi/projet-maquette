@@ -77,3 +77,12 @@ TEST_CASE("[ue_choix] Avec 2 éléments, les heures sont le maximum de chaque ca
     heures heuresCalculees{u.volume_horaire()};
     lesHeuresSont(heuresCalculees, 2, 25, 20, 6);
 }
+
+TEST_CASE("[ue_choix] Le premier élément ajouté est à la position 0")
+{
+    ue_choix u {"", "Allemand au choix", 3, 2};
+    std::string intituleAttendu {"Ecue Allemand"};
+    u.ajoute_element(std::make_unique<ecue>(intituleAttendu, 1, heures{2, 4, 20, 6}));
+    std::string intituleCalcule {u.element_numero(0).intitule()};
+    REQUIRE_EQ(intituleCalcule, intituleAttendu );
+}
