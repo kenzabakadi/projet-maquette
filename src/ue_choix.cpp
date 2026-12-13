@@ -3,12 +3,21 @@
 //
 
 #include "ue_choix.h"
+#include "afficheur.h"
 
 ue_choix::ue_choix (const std::string& code, const std::string& intitule, int ects, double coefficient) :
     ue{code, intitule, ects, coefficient}
 {}
 
-void ue_choix::afficher(afficheur&) const{}
+void ue_choix::afficher(afficheur& a) const
+{
+    a.debut_ue_choix(*this);
+    for (const auto& e : d_elements)
+    {
+        e->afficher(a);
+    }
+    a.fin_ue_choix(*this);
+}
 
 int ue_choix::nombre_elements() const
 {

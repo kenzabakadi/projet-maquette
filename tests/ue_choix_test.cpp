@@ -5,6 +5,7 @@
 #include <string>
 #include "ecue.h"
 #include "heures.h"
+#include "afficheur.h"
 
 void lesHeuresSont(const heures& h, int ci, int cm, int td, int tp)
 {
@@ -14,6 +15,36 @@ void lesHeuresSont(const heures& h, int ci, int cm, int td, int tp)
     REQUIRE_EQ(h.tp(), tp);
 
 }
+
+class afficheur_factice : public afficheur {
+public:
+    afficheur_factice(std::vector<std::string>& journal) : d_journal{journal} {}
+
+    void debut_maquette(const maquette&) override {}
+    void fin_maquette(const maquette&) override {}
+
+    void debut_semestre(const semestre&) override {}
+    void fin_semestre(const semestre&) override {}
+
+    void afficher_ue_simple(const ue_simple&) override {}
+
+    void debut_ue_composee(const ue_composee&) override {}
+    void fin_ue_composee(const ue_composee&) override {}
+
+    void debut_ue_choix(const ue_choix&) override {
+        d_journal.push_back("debut_ue_choix");
+    }
+    void fin_ue_choix(const ue_choix&) override {
+        d_journal.push_back("fin_ue_choix");
+    }
+
+    void afficher_ecue(const ecue&) override {
+        d_journal.push_back("ecue");
+    }
+
+private :
+    std::vector<std::string>& d_journal;
+};
 
 
 
@@ -85,4 +116,15 @@ TEST_CASE("[ue_choix] Le premier élément ajouté est à la position 0")
     u.ajoute_element(std::make_unique<ecue>(intituleAttendu, 1, heures{2, 4, 20, 6}));
     std::string intituleCalcule {u.element_numero(0).intitule()};
     REQUIRE_EQ(intituleCalcule, intituleAttendu );
+}
+
+TEST_CASE("[ue_choix] Afficher un ue_choix affiche ses ECUE entre debut et fin")
+{
+    std::vector<std::string> journal{};
+    ue_choix u {"", "Allemand au choix", 3, 2};
+    u.ajoute_element(std::make_unique<ecue>("Ecue Allemand", 1, heures{2, 4, 20, 6}));
+    afficheur_factice a{journal};
+    u.afficher(a);
+    std::vector<std::string> appelsAttendus{"debut_ue_choix", "ecue", "fin_ue_choix"};
+    REQUIRE(journal == appelsAttendus);
 }
