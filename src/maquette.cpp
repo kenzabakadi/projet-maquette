@@ -3,6 +3,7 @@
 //
 
 #include "maquette.h"
+#include <stdexcept>
 
 maquette::maquette(const std::string& intituleSemestre1, const std::string& intituleSemestre2)
 : d_semestre1 {intituleSemestre1},
@@ -54,6 +55,10 @@ const semestre& maquette::semestreNumero(NumeroSemestre numero) const
     case NumeroSemestre::S2:
     {
       return d_semestre2;
+    }
+    default:
+    {
+      throw std::invalid_argument("Numero de semestre invalide");
     }
   }
 }
