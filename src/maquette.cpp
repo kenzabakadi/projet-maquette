@@ -3,3 +3,57 @@
 //
 
 #include "maquette.h"
+
+maquette::maquette(const std::string& intituleSemestre1, const std::string& intituleSemestre2)
+: d_semestre1 {intituleSemestre1},
+  d_semestre2 {intituleSemestre2}
+{}
+
+void maquette::ajouteUE(NumeroSemestre numero, std::unique_ptr<ue> ue)
+{
+  switch (numero)
+  {
+    case NumeroSemestre::S1:
+    {
+      d_semestre1.ajoute_ue(std::move(ue));
+      break;
+    }
+    case NumeroSemestre::S2:
+    {
+      d_semestre2.ajoute_ue(std::move(ue));
+      break;
+    }
+  }
+}
+
+void maquette::enleveUE(NumeroSemestre numero, const std::string& intitule)
+{
+  switch (numero)
+  {
+    case NumeroSemestre::S1:
+    {
+      d_semestre1.enleve_ue(intitule);
+      break;
+    }
+    case NumeroSemestre::S2:
+    {
+      d_semestre2.enleve_ue(intitule);
+      break;
+    }
+  }
+}
+
+const semestre& maquette::semestreNumero(NumeroSemestre numero) const
+{
+  switch (numero)
+  {
+    case NumeroSemestre::S1:
+    {
+      return d_semestre1;
+    }
+    case NumeroSemestre::S2:
+    {
+      return d_semestre2;
+    }
+  }
+}
