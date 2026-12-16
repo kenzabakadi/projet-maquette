@@ -77,3 +77,6 @@ Testing/
 # on ignore le contenu mais on garde le dossier grâce au .gitkeep
 output/*
 !output/.gitkeep
+
+# VS Code (configuration personnelle)
+.vscode/
