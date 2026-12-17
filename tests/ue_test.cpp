@@ -2,6 +2,9 @@
 #include "ue.h"
 #include <string>
 
+namespace
+{
+
 // Manchon de test : ue est abstraite, on la dérive avec
 // l'implémentation la plus simple possible pour pouvoir la tester.
 class ue_manchon : public ue
@@ -21,6 +24,8 @@ public:
     {
     }
 };
+
+} // namespace
 
 TEST_CASE("[ue] Une UE a le code donné à sa création")
 {

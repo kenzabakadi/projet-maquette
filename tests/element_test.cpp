@@ -2,6 +2,9 @@
 #include "element.h"
 #include <string>
 
+namespace
+{
+
 // Manchon de test : element est abstraite, on la dérive avec
 // l'implémentation la plus simple possible pour pouvoir la tester.
 class element_manchon : public element
@@ -21,6 +24,8 @@ public:
     {
     }
 };
+
+} // namespace
 
 TEST_CASE("[element] Un élément a l'intitulé donné à sa création")
 {
