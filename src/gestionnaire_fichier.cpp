@@ -15,9 +15,26 @@
 #include <stdexcept>
 #include <utility>
 
+namespace
+{
+
+// Renvoie le mot suivant du flot sans le consommer (pour savoir si on lit une ECUE ou une UE).
+std::string typeSuivant(std::istream& ist)
+{
+    ist >> std::ws;
+    const auto position {ist.tellg()};
+    std::string type;
+    ist >> type;
+    ist.clear();
+    ist.seekg(position);
+    return type;
+}
+
+} // namespace
+
 void gestionnaire_fichier::sauvegardeMaquette(const maquette& m, std::ostream& ost)
 {
-    ost << "Maquette\n";
+    ost << "Maquette " << std::quoted(m.intitule()) << '\n';
     sauvegardeSemestre(m.semestreNumero(NumeroSemestre::S1), ost);
     sauvegardeSemestre(m.semestreNumero(NumeroSemestre::S2), ost);
 }
@@ -37,7 +54,7 @@ void gestionnaire_fichier::sauvegardeUE(const ue& u, std::ostream& ost)
     const heures h {u.volume_horaire()};
     if (const auto* simple = dynamic_cast<const ue_simple*>(&u))
     {
-        ost << "UE_Simple " << simple->code() << " " << std::quoted(simple->intitule()) << " "
+        ost << "UE_Simple " << std::quoted(simple->code()) << " " << std::quoted(simple->intitule()) << " "
             << simple->ects() << " " << simple->coefficient() << " " << h.ci() << " "
             << h.cm() << " " << h.td() << " " << h.tp() << '\n';
     }
@@ -45,38 +62,53 @@ void gestionnaire_fichier::sauvegardeUE(const ue& u, std::ostream& ost)
     {
         if (const auto* composee = dynamic_cast<const ue_composee*>(&u))
         {
-            ost << "UE_Composee " << composee->code() << " " << std::quoted(composee->intitule()) << " "
+            ost << "UE_Composee " << std::quoted(composee->code()) << " " << std::quoted(composee->intitule()) << " "
                 << composee->ects() << " " << composee->coefficient() << " " << composee->nombre_elements() << '\n';
 
             for (int i {0}; i < composee->nombre_elements(); ++i)
             {
                 const element& elem {composee->element_numero(i)};
-                const auto* ecu {dynamic_cast<const ecue*>(&elem)};
-                if (!ecu)
+                if (const auto* ecu {dynamic_cast<const ecue*>(&elem)})
                 {
-                    throw std::runtime_error("ECUE incorrecte");
+                    sauvegardeECUE(*ecu, ost);
                 }
-                sauvegardeECUE(*ecu, ost);
+                else
+                {
+                    // une UE composée peut aussi contenir une UE à choix (ex. UE Communication)
+                    const auto* ueContenue {dynamic_cast<const ue*>(&elem)};
+                    if (!ueContenue)
+                    {
+                        throw std::runtime_error("Element incorrect");
+                    }
+                    sauvegardeUE(*ueContenue, ost);
+                }
             }
         }
         else
         {
             if (const auto* choix = dynamic_cast<const ue_choix*>(&u))
             {
-                ost << "UE_Choix " << choix->code() << " " << std::quoted(choix->intitule()) << " "
+                ost << "UE_Choix " << std::quoted(choix->code()) << " " << std::quoted(choix->intitule()) << " "
                     << choix->ects() << " " << choix->coefficient() << " "
                     << choix->nombre_elements() << '\n';
 
                 for (int i {0}; i < choix->nombre_elements(); ++i)
                 {
                     const element& elem {choix->element_numero(i)};
-                    const auto* ueContenue {dynamic_cast<const ue*>(&elem)};
-                    if (!ueContenue)
+                    if (const auto* ecu {dynamic_cast<const ecue*>(&elem)})
                     {
-                        throw std::runtime_error("UE_Contenue incorrecte");
+                        // un choix imbriqué dans une UE composée contient des ECUE
+                        sauvegardeECUE(*ecu, ost);
                     }
-
-                    sauvegardeUE(*ueContenue, ost);
+                    else
+                    {
+                        const auto* ueContenue {dynamic_cast<const ue*>(&elem)};
+                        if (!ueContenue)
+                        {
+                            throw std::runtime_error("UE_Contenue incorrecte");
+                        }
+                        sauvegardeUE(*ueContenue, ost);
+                    }
                 }
             }
         }
@@ -93,8 +125,8 @@ void gestionnaire_fichier::sauvegardeECUE(const ecue& ec, std::ostream& ost)
 
 maquette gestionnaire_fichier::chargeMaquette(std::istream& ist)
 {
-    std::string maq;
-    ist >> maq;
+    std::string maq, intituleMaquette;
+    ist >> maq >> std::quoted(intituleMaquette);
     if (maq != "Maquette")
     {
         throw std::runtime_error("Erreur titre maquette");
@@ -122,7 +154,7 @@ maquette gestionnaire_fichier::chargeMaquette(std::istream& ist)
         throw std::runtime_error("Erreur semestre 2");
     }
 
-    maquette m {intituleS1, intituleS2};
+    maquette m {intituleMaquette, intituleS1, intituleS2};
     for (auto& u : uesS1)
     {
         m.ajouteUE(NumeroSemestre::S1, std::move(u));
@@ -142,7 +174,7 @@ std::unique_ptr<ue> gestionnaire_fichier::chargeUE(std::istream& ist)
     int ects;
     double coef;
 
-    ist >> type >> code >> std::quoted(intitule) >> ects >> coef;
+    ist >> type >> std::quoted(code) >> std::quoted(intitule) >> ects >> coef;
 
     if (ects < 0 || coef < 0)
     {
@@ -170,7 +202,14 @@ std::unique_ptr<ue> gestionnaire_fichier::chargeUE(std::istream& ist)
             auto ueComposee {std::make_unique<ue_composee>(code, intitule, ects, coef)};
             for (int i {0}; i < nb; ++i)
             {
-                ueComposee->ajoute_element(chargeECUE(ist));
+                if (typeSuivant(ist) == "ECUE")
+                {
+                    ueComposee->ajoute_element(chargeECUE(ist));
+                }
+                else
+                {
+                    ueComposee->ajoute_element(chargeUE(ist));
+                }
             }
 
             return ueComposee;
@@ -189,7 +228,14 @@ std::unique_ptr<ue> gestionnaire_fichier::chargeUE(std::istream& ist)
                 auto ueChoix {std::make_unique<ue_choix>(code, intitule, ects, coef)};
                 for (int i {0}; i < nb; ++i)
                 {
-                    ueChoix->ajoute_element(chargeUE(ist));
+                    if (typeSuivant(ist) == "ECUE")
+                    {
+                        ueChoix->ajoute_element(chargeECUE(ist));
+                    }
+                    else
+                    {
+                        ueChoix->ajoute_element(chargeUE(ist));
+                    }
                 }
 
                 return ueChoix;
