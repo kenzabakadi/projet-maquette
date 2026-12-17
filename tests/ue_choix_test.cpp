@@ -7,6 +7,9 @@
 #include "heures.h"
 #include "afficheur.h"
 
+namespace
+{
+
 void lesHeuresSont(const heures& h, int ci, int cm, int td, int tp)
 {
     REQUIRE_EQ(h.ci(), ci);
@@ -46,15 +49,9 @@ private :
     std::vector<std::string>& d_journal;
 };
 
+} // namespace
 
 
-TEST_CASE("[ue_choix] Une UE à choix garde l'intitulé donné à sa création")
-{
-    std::string intituleAttendu{"Allemand au choix"};
-    ue_choix u {"", intituleAttendu, 3, 2};
-    std::string intituleCalcule {u.intitule()};
-    REQUIRE_EQ(intituleCalcule, intituleAttendu);
-}
 
 TEST_CASE("[ue_choix] Une UE à choix garde l'intitulé donné à sa création")
 {
