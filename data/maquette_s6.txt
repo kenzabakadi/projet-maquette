@@ -1,0 +1,21 @@
+Maquette "Licence Informatique Parcours MIAGE"
+Semestre "Semestre 5" 0
+Semestre "Semestre 6" 5
+  UE_Composee "" "UE Développement internet" 8 10 4
+    ECUE "Ecue Dévelop. de sites web dynamiques" 0 0 12 0 18
+    ECUE "Ecue Réseaux" 0 0 9 5 0
+    ECUE "Ecue Java" 0 0 10 0 10
+    ECUE "Ecue Programmation smartphone" 0 0 0 12 8
+  UE_Composee "" "UE Graphes" 5 4 2
+    ECUE "Ecue Graphes Algo" 0 0 10 20 0
+    ECUE "Ecue Projet (suivi : 1h td/étudiant)" 0 0 2 0 0
+  UE_Composee "" "UE Gestion et organisation" 8 6.5 3
+    ECUE "ECUE Techniques financières et comptables" 0 0 15 15 0
+    ECUE "Ecue Théorie des organisations" 0 0 30 0 0
+    ECUE "Ecue Initiation au droit" 0 0 16 0 0
+  UE_Simple "" "UE Stage" 7 6 0 0 0 0
+  UE_Composee "" "UE Communication" 4 2.8 2
+    ECUE "Ecue Anglais" 1 0 0 20 0
+    UE_Choix "" "Allemand au choix" 0 1 2
+      ECUE "Ecue Allemand" 1 0 0 20 0
+      ECUE "Ecue Allemand débutant" 1 0 0 20 0
