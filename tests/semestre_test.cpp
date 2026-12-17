@@ -7,6 +7,9 @@
 #include <string>
 #include <vector>
 
+namespace
+{
+
 class ue_manchon_semestre : public ue
 {
 public:
@@ -70,6 +73,7 @@ private :
     std::vector<std::string>& d_journal;
 };
 
+} // namespace
 
 
 TEST_CASE("[semestre] Un semestre créé avec un intitulé renvoie cet intitulé") {
@@ -123,7 +127,7 @@ TEST_CASE("[semestre] Afficher un semestre vide appelle debut_semestre puis fin_
     REQUIRE(journal == appelsAttendus);
 }
 
-TEST_CASE("[semestre] La première UE ajoutée est à la position 0") {
+TEST_CASE("[semestre] Enlever une UE enlève la bonne UE") {
     semestre s {"semestre 6"};
     s.ajoute_ue(std::make_unique<ue_manchon_semestre>("","UE A", 6, 2));
     s.ajoute_ue(std::make_unique<ue_manchon_semestre>("","UE B", 6, 2));
